@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Mayanka Tandel, Computer Engineering student and aspiring software developer.">
+  <title>Mayanka Tandel | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --panel2: #17213b;
+      --text: #f4f6ff;
+      --muted: #aab4cc;
+      --accent: #8b9cff;
+      --accent2: #65dfc4;
+      --line: rgba(255,255,255,.11);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(circle at 85% 5%, rgba(103,119,255,.16), transparent 28rem),
+        radial-gradient(circle at 5% 40%, rgba(66,208,184,.08), transparent 26rem), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px);
+      background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .9rem; }
+    .navlinks a:hover, .text-link:hover { color: var(--accent2); }
+    .menu { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 10px; padding: 8px 12px; }
+    .hero { min-height: 660px; display: grid; grid-template-columns: 1.35fr .8fr; gap: 60px; align-items: center; padding: 90px 0 105px; }
+    .eyebrow { color: var(--accent2); font-size: .78rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 750; }
+    h1 { font-size: clamp(3.1rem, 7vw, 5.8rem); line-height: .99; letter-spacing: -.065em; margin: 18px 0 22px; }
+    h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 650px; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: .92rem; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+    .hero-card { background: linear-gradient(145deg, rgba(139,156,255,.17), rgba(101,223,196,.06)); border: 1px solid var(--line); border-radius: 28px; padding: 30px; box-shadow: 0 25px 80px rgba(0,0,0,.22); }
+    .avatar { width: 150px; height: 150px; display: grid; place-items: center; border-radius: 50%; margin: 5px auto 24px; font-size: 3.1rem; font-weight: 850; letter-spacing: -.08em; color: #10172d; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .hero-card h3 { text-align: center; margin: 0; font-size: 1.35rem; }
+    .hero-card .sub { text-align: center; color: var(--muted); margin: 3px 0 22px; }
+    .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quick div { background: rgba(11,16,32,.45); padding: 13px; border-radius: 13px; }
+    .quick strong { display: block; color: var(--accent2); font-size: .85rem; }
+    .quick small { color: var(--muted); }
+    section { padding: 78px 0; scroll-margin-top: 75px; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.045em; margin: 6px 0; }
+    .section-head p { color: var(--muted); margin: 0; max-width: 680px; }
+    .about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; }
+    .panel { background: rgba(18,26,48,.82); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .focus-list { display: grid; gap: 12px; }
+    .focus-item { display: flex; gap: 12px; align-items: center; color: var(--muted); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent2); flex: 0 0 auto; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill-card h3, .card h3 { margin: 0 0 14px; font-size: 1.08rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: rgba(139,156,255,.11); border: 1px solid rgba(139,156,255,.2); color: #dbe0ff; padding: 6px 10px; border-radius: 999px; font-size: .82rem; }
+    .timeline { display: grid; gap: 16px; }
+    .timeline-card { display: grid; grid-template-columns: 190px 1fr; gap: 24px; }
+    .date { color: var(--accent2); font-weight: 700; font-size: .88rem; }
+    .timeline-card h3 { margin: 0; font-size: 1.12rem; }
+    .org { color: var(--muted); margin: 2px 0 12px; }
+    .timeline-card p { color: var(--muted); margin: 0; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project-card { display: flex; flex-direction: column; min-height: 250px; }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+    .project-number { color: var(--accent2); font-size: .82rem; font-weight: 800; letter-spacing: .12em; }
+    .project-card p { color: var(--muted); margin: 0 0 18px; }
+    .project-card .tags { margin-top: auto; }
+    .project-link { color: var(--accent2); font-weight: 700; font-size: .9rem; margin-top: 17px; display: inline-block; }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .edu-card h3 { margin: 0 0 4px; }
+    .edu-card p { color: var(--muted); margin: 0; }
+    .certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cert { padding: 17px 19px; background: rgba(18,26,48,.82); border: 1px solid var(--line); border-radius: 14px; }
+    .cert strong { display: block; }
+    .cert span { color: var(--muted); font-size: .88rem; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .contact-links { display: grid; gap: 10px; }
+    .contact-link { padding: 14px 16px; border: 1px solid var(--line); background: rgba(18,26,48,.82); border-radius: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    .contact-link b { color: var(--text); display: block; font-size: .8rem; margin-bottom: 3px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 30px; min-height: auto; padding: 75px 0; }
+      .hero-card { max-width: 480px; }
+      .about-grid, .contact { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 20px 25px; background: #10172b; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .menu { display: block; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      .skills, .project-grid, .edu-grid, .certs { grid-template-columns: 1fr; }
+      .timeline-card { grid-template-columns: 1fr; gap: 6px; }
+      section { padding: 58px 0; }
+      h1 { font-size: 3.35rem; }
+      .quick { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">Mayanka Tandel<span></span></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+      <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">Computer Engineering · Aspiring Software Developer</div>
+      <h1>Hello, I am<br><span>Mayanka Tandel.</span></h1>
+      <p>I am a Computer Engineering student at St. Francis Institute of Technology, interested in building practical web applications and exploring software development, AI and modern technologies.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore my work</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/mayanka-tandel/">Linkedln</a>
+       
+<a class="btn secondary"
+   href="./Mayanka_Tandel_Resume.pdf"
+   download="Mayanka_Tandel_Resume.pdf">
+   Download Resume ↓
+</a>
+
+      </div>
+    </div>
+    <aside class="hero-card">
+      <img src="Profile_Photo.jpg" alt="Mayanka Tandel" class="avatar">
+      <h3>Mayanka Tandel</h3>
+      <div class="sub">Mumbai, Maharashtra, India</div>
+      <div class="quick">
+        <div><strong>Education</strong><small>B.Tech, Computer Engineering</small></div>
+        <div><strong>Graduation</strong><small>May 2027</small></div>
+        <div><strong>Interests</strong><small>Full-stack development</small></div>
+        <div><strong>Exploring</strong><small>Generative AI</small></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">A little about me</div><h2>About Me</h2></div>
+      <div class="about-grid">
+        <div class="panel"><p>I am pursuing a Bachelor of Technology in Computer Engineering student with hands-on experience in web development, programming, and problem-solving through academic and internship projects. Skilled in programming languages and modern web technologies, with strong technical,analytical, and teamwork skills. Seeking an opportunity to apply technical knowledge, gain practical experience, and contribute to real-world projects.</p></div>
+        <div class="panel focus-list">
+          <div class="focus-item"><span class="dot"></span>Building responsive web applications</div>
+          <div class="focus-item"><span class="dot"></span>Working with APIs and databases</div>
+          <div class="focus-item"><span class="dot"></span>Exploring AI-powered applications</div>
+          <div class="focus-item"><span class="dot"></span>Learning and improving through projects</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">What I have  worked with</div><h2>Technical Skills</h2><p>Technologies and tools I have used in coursework, internships and projects.</p></div>
+      <div class="skills">
+        <div class="panel skill-card"><h3>Programming Languages</h3><div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">PHP</span></div></div>
+        <div class="panel skill-card"><h3>Frontend</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React.js</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span><span class="tag">jQuery</span></div></div>
+        <div class="panel skill-card"><h3>Backend</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Django</span></div></div>
+        <div class="panel skill-card"><h3>Databases</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">SQL</span></div></div>
+        <div class="panel skill-card"><h3>Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Apache NetBeans</span><span class="tag">PyCharm</span></div></div>
+        <div class="panel skill-card"><h3>Additional Exposure</h3><div class="tags"><span class="tag">Google Gemini API</span><span class="tag">REST APIs</span><span class="tag">Vercel</span><span class="tag">JDBC</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Where I've learned by doing</div><h2>Experience</h2></div>
+      <div class="timeline">
+        <article class="panel timeline-card">
+          <div class="date">June 2026 – July 2026</div>
+          <div><h3>Gen AI &amp; Cloud Computing Intern</h3><div class="org">BharatCares · IBM SkillsBuild · AICTE | Remote</div><p>Developed FitTrack, a fitness tracking web application integrating the Google Gemini API for AI-powered food image analysis and calorie estimation. Gained practical exposure to Generative AI, cloud computing, API integration and deployment using Vercel.</p></div>
+        </article>
+        <article class="panel timeline-card">
+          <div class="date">July 2024 – October 2024</div>
+          <div><h3>Java Engineering Intern</h3><div class="org">Smart Consultant Pvt. Ltd. | Remote</div><p>Developed Java-based applications using Java, MySQL, JDBC and NetBeans, gaining practical experience in object-oriented programming, debugging and database connectivity.</p></div>
+        </article>
+        <article class="panel timeline-card">
+          <div class="date">February 2024 – April 2024</div>
+          <div><h3>Python Engineering Intern</h3><div class="org">Smart Consultant Pvt. Ltd. | Remote</div><p>Developed Python-based projects and programming solutions while building experience in Python, debugging, logical problem-solving and MySQL integration.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Things I have built</div><h2>Projects</h2><p>A selection of academic and internship projects.</p></div>
+      <div class="project-grid">
+        <article class="panel project-card">
+          <div class="project-top"><div><div class="project-number">01 / AI &amp; WEB</div><h3>FitTrack – AI Fitness &amp; Calorie Tracker</h3></div></div>
+          <p>Built a fitness tracking application with Google Gemini API integration to analyse food images and estimate calories. Includes profile details, BMI, food and activity tracking, and a seven-day calorie overview.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Gemini API</span></div>
+          <a class="project-link" href="https://github.com/MayankaTandel/FitTrackGenaitrinity" target="_blank" rel="noopener">View GitHub ↗</a>
+          <a class="project-link" href="https://fit-track-genaitrinity.vercel.app/" target="_blank" rel="noopener">View live project ↗</a>
+        </article>
+        <article class="panel project-card">
+          <div class="project-top"><div><div class="project-number">02 / FULL STACK</div><h3>Online Food Ordering System for Hostel Students</h3></div></div>
+          <p>Created a responsive food ordering application with menu browsing, cart management, quantity selection and pricing. Includes backend APIs, MongoDB integration and an admin panel for food item management.</p>
+          <div class="tags"><span class="tag">MERN Stack</span><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+        <a class="project-link" href="https://github.com/MayankaTandel/Online-Food-Ordering-System-for-Hostel-Students" target="_blank" rel="noopener">View GitHub ↗</a>
+        </article>
+        <article class="panel project-card">
+          <div class="project-top"><div><div class="project-number">03 / FRONTEND</div><h3>Flight Reservation System</h3></div></div>
+          <p>Developed a responsive flight reservation website with user login and signup, booking, feedback, personalized welcome messages and interactive UI features.</p>
+          <a class="project-link" href="https://github.com/MayankaTandel/Flight-Reservation-System-" target="_blank" rel="noopener">View GitHub ↗</a>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+        <article class="panel project-card">
+          <div class="project-top"><div><div class="project-number">04 / JAVA &amp; DATABASE</div><h3>Fees Management System</h3></div></div>
+          <p>Developed a student fee management system with registration, fee payment, balance updates and pending fee tracking. Implemented student search and automatic balance calculation.</p>
+                    <a class="project-link" href="https://github.com/MayankaTandel/fee-management-system-" target="_blank" rel="noopener">View GitHub ↗</a>
+          <div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">NetBeans</span></div>
+        </article>
+
+<article class="panel project-card">
+  <div class="project-top">
+    <div>
+      <div class="project-number">05 / MACHINE LEARNING</div>
+      <h3>PulseTune – Pulse-Based Music Recommendation System</h3>
+    </div>
+  </div>
+  <p>Developed a Python-based music recommendation system using trained machine learning models for arousal, energy and valence prediction.</p>
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">Machine Learning</span>
+  </div>
+  <a class="project-link"
+     href="https://github.com/MayankaTandel/Pulse-based-music-recommendation-system"
+     target="_blank" rel="noopener">View GitHub ↗</a>
+</article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">My academic background</div><h2>Education</h2></div>
+      <div class="edu-grid">
+        <article class="panel edu-card"><div class="date">August 2023 – May 2027</div><h3>Bachelor of Technology in Computer Engineering</h3><p>St. Francis Institute of Technology (SFIT)<br>University of Mumbai · Mumbai, Maharashtra</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Learning beyond the classroom</div><h2>Certifications &amp; Training</h2></div>
+      <div class="certs">
+        <div class="cert"><strong>Java Programming</strong><span>Udemy</span></div>
+        <div class="cert"><strong>Data Structures</strong><span>Udemy</span></div>
+        <div class="cert"><strong>Industry Practices with DevOps and Emerging AI Tools</strong><span>St. Francis Institute of Technology · July 2025</span></div>
+        <div class="cert"><strong>Ignite Bootcamp: Idea to Plan</strong><span>Wadhwani Foundation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <div class="section-head"><div class="eyebrow"></div><h2>contact me</h2><p></p></div>
+        <a class="btn primary" href="mailto:mayankat25@gmail.com">email</a>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:mayankat25@gmail.com"><b>Email</b>mayankat25@gmail.com</a>
+        <a class="contact-link" href="https://www.linkedin.com/in/mayanka-tandel" target="_blank" rel="noopener"><b>LinkedIn</b>linkedin.com/in/mayanka-tandel</a>
+        <a class="contact-link" href="https://github.com/MayankaTandel" target="_blank" rel="noopener"><b>GitHub</b>github.com/MayankaTandel</a>
+        <div class="contact-link"><b>Location</b>Mumbai, Maharashtra, India</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="year"></span> Mayanka Tandel</span><span></span></div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navlinks.classList.remove('open')));
+</script>
+</body>
+</html>
